@@ -1,0 +1,75 @@
+<div class="container">
+  <div class="dashboard-header">
+    <h1>Welcome, {{ user?.firstName }}!</h1>
+    <p>Manage your appointments from here</p>
+  </div>
+
+  <div class="dashboard-stats">
+    <div class="stat-card">
+      <div class="stat-icon">📅</div>
+      <div class="stat-info">
+        <h3>{{ upcomingAppointments.length }}</h3>
+        <p>Upcoming Appointments</p>
+      </div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-icon">✅</div>
+      <div class="stat-info">
+        <h3>{{ recentAppointments.length }}</h3>
+        <p>Recent Appointments</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="dashboard-content" *ngIf="loading; else loadedContent">
+    <div class="loading">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <ng-template #loadedContent>
+    <div class="dashboard-sections">
+      <div class="section">
+        <div class="section-header">
+          <h2>Upcoming Appointments</h2>
+          <a routerLink="/book" class="btn btn-primary">Book New</a>
+        </div>
+        <div class="appointments-list" *ngIf="upcomingAppointments.length > 0; else noUpcoming">
+          <div class="appointment-item" *ngFor="let appointment of upcomingAppointments">
+            <div class="appointment-info">
+              <h4>{{ appointment.serviceType }}</h4>
+              <p>{{ appointment.startTime | date: 'medium' }}</p>
+              <span class="badge badge-{{ appointment.status.toLowerCase() }}">
+                {{ appointment.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <ng-template #noUpcoming>
+          <p class="empty-state">No upcoming appointments</p>
+        </ng-template>
+      </div>
+
+      <div class="section">
+        <div class="section-header">
+          <h2>Recent Appointments</h2>
+        </div>
+        <div class="appointments-list" *ngIf="recentAppointments.length > 0; else noRecent">
+          <div class="appointment-item" *ngFor="let appointment of recentAppointments">
+            <div class="appointment-info">
+              <h4>{{ appointment.serviceType }}</h4>
+              <p>{{ appointment.startTime | date: 'medium' }}</p>
+              <span class="badge badge-{{ appointment.status.toLowerCase() }}">
+                {{ appointment.status }}
+              </span>
+            </div>
+          </div>
+        </div>
+        <ng-template #noRecent>
+          <p class="empty-state">No recent appointments</p>
+        </ng-template>
+      </div>
+    </div>
+  </ng-template>
+</div>
+

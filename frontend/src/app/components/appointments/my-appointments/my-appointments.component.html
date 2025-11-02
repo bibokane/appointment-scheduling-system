@@ -1,0 +1,62 @@
+<div class="container">
+  <div class="appointments-header">
+    <h1>My Appointments</h1>
+    <p>View and manage all your appointments</p>
+  </div>
+
+  <div class="alert alert-error" *ngIf="error">
+    {{ error }}
+  </div>
+
+  <div class="appointments-content" *ngIf="loading; else loadedContent">
+    <div class="loading">
+      <div class="spinner"></div>
+    </div>
+  </div>
+
+  <ng-template #loadedContent>
+    <div *ngIf="appointments.length > 0; else noAppointments">
+      <div class="appointment-card" *ngFor="let appointment of appointments">
+        <div class="appointment-header">
+          <div class="appointment-title">
+            <h3>{{ appointment.serviceType }}</h3>
+            <span [ngClass]="getStatusClass(appointment.status)">
+              {{ appointment.status }}
+            </span>
+          </div>
+          <div class="appointment-meta">
+            <p><strong>Provider:</strong> {{ appointment.providerEmail }}</p>
+            <p><strong>Customer:</strong> {{ appointment.customerEmail }}</p>
+          </div>
+        </div>
+        
+        <div class="appointment-body">
+          <div class="appointment-time">
+            <p><strong>Start:</strong> {{ appointment.startTime | date: 'medium' }}</p>
+            <p><strong>End:</strong> {{ appointment.endTime | date: 'medium' }}</p>
+          </div>
+          <div class="appointment-notes" *ngIf="appointment.notes">
+            <p><strong>Notes:</strong></p>
+            <p>{{ appointment.notes }}</p>
+          </div>
+        </div>
+
+        <div class="appointment-footer">
+          <p class="appointment-date">
+            Created: {{ appointment.createdAt | date: 'medium' }}
+          </p>
+        </div>
+      </div>
+    </div>
+
+    <ng-template #noAppointments>
+      <div class="empty-state">
+        <div class="empty-icon">📅</div>
+        <h2>No Appointments Yet</h2>
+        <p>You haven't booked any appointments yet</p>
+        <a routerLink="/book" class="btn btn-primary">Book Your First Appointment</a>
+      </div>
+    </ng-template>
+  </ng-template>
+</div>
+

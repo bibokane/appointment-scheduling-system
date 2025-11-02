@@ -1,0 +1,28 @@
+<section class="hero">
+  <div class="container">
+    <div class="hero-content">
+      <h1 class="hero-title">Book Your Appointments Easily</h1>
+      <p class="hero-description">
+        A modern, professional appointment scheduling system for doctors, hairdressers, coaches, and more.
+      </p>
+      <div class="hero-actions">
+        <a routerLink="/register" class="btn btn-primary btn-large">Get Started</a>
+        <a routerLink="/login" class="btn btn-outline btn-large">Sign In</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="features">
+  <div class="container">
+    <h2 class="section-title">Why Choose Us?</h2>
+    <div class="grid grid-2 grid-3">
+      <div class="feature-card" *ngFor="let feature of features">
+        <div class="feature-icon">{{ feature.icon }}</div>
+        <h3 class="feature-title">{{ feature.title }}</h3>
+        <p class="feature-description">{{ feature.description }}</p>
+      </div>
+    </div>
+  </div>
+</section>
+

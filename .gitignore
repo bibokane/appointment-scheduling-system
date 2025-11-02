@@ -1,0 +1,89 @@
+# Java
+*.class
+*.jar
+*.war
+*.ear
+*.log
+*.iml
+.idea/
+*.iws
+*.ipr
+.vscode/
+target/
+pom.xml.tag
+pom.xml.releaseBackup
+pom.xml.versionsBackup
+pom.xml.next
+release.properties
+dependency-reduced-pom.xml
+buildNumber.properties
+.mvn/timing.properties
+.mvn/wrapper/maven-wrapper.jar
+
+# Node
+node_modules/
+npm-debug.log
+yarn-error.log
+.pnpm-debug.log
+
+# Angular
+/dist
+/tmp
+/out-tsc
+/bazel-out
+.angular/
+*.ngfactory.ts
+*.shim.ts
+*.so
+
+# Database
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs
+logs/
+*.log
+
+# OS
+.DS_Store
+Thumbs.db
+
+# Docker
+.env
+docker-compose.override.yml
+
+# Sensitive data - DO NOT COMMIT
+**/application-prod.yml
+**/application-local.yml
+*.env
+.env.local
+secrets/
+*.key
+*.pem
+
+# Maven
+.mvn/
+mvnw
+mvnw.cmd
+
+# IDE
+*.iml
+.idea/
+*.swp
+*.swo
+*~
+
+# Build
+build/
+out/
+dist/
+
+# Misc
+*.orig
+*.rej
+*~
+.project
+.classpath
+.settings/
+
